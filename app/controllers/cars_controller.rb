@@ -1,5 +1,5 @@
 class CarsController < ApplicationController
-  before_action :set_car, only: [:show, :edit, :update, :destroy]
+  before_action :set_car, only: %i[ show edit update destroy ]
 
   # GET /cars
   # GET /cars.json
@@ -28,10 +28,10 @@ class CarsController < ApplicationController
 
     respond_to do |format|
       if @car.save
-        format.html { redirect_to @car, notice: 'Car was successfully created.' }
+        format.html { redirect_to @car, notice: "Car was successfully created." }
         format.json { render :show, status: :created, location: @car }
       else
-        format.html { render :new }
+        format.html { render :new, status: :unprocessable_entity }
         format.json { render json: @car.errors, status: :unprocessable_entity }
       end
     end
@@ -42,10 +42,10 @@ class CarsController < ApplicationController
   def update
     respond_to do |format|
       if @car.update(car_params)
-        format.html { redirect_to @car, notice: 'Car was successfully updated.' }
+        format.html { redirect_to @car, notice: "Car was successfully updated.", status: :see_other }
         format.json { render :show, status: :ok, location: @car }
       else
-        format.html { render :edit }
+        format.html { render :edit, status: :unprocessable_entity }
         format.json { render json: @car.errors, status: :unprocessable_entity }
       end
     end
@@ -54,9 +54,10 @@ class CarsController < ApplicationController
   # DELETE /cars/1
   # DELETE /cars/1.json
   def destroy
-    @car.destroy
+    @car.destroy!
+
     respond_to do |format|
-      format.html { redirect_to cars_url, notice: 'Car was successfully destroyed.' }
+      format.html { redirect_to cars_path, notice: "Car was successfully destroyed.", status: :see_other }
       format.json { head :no_content }
     end
   end
@@ -64,11 +65,11 @@ class CarsController < ApplicationController
   private
     # Use callbacks to share common setup or constraints between actions.
     def set_car
-      @car = Car.find(params[:id])
+      @car = Car.find(params.expect(:id))
     end
 
-    # Never trust parameters from the scary internet, only allow the white list through.
+    # Only allow a list of trusted parameters through.
     def car_params
-      params.require(:car).permit(:make, :model, :year)
+      params.expect(car: [ :make, :model, :year ])
     end
 end

@@ -1,24 +1,59 @@
-# README
+# My First Rails App
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+Aplicação de exemplo em Ruby on Rails com CRUD de carros (`make`, `model`, `year`).
 
-Things you may want to cover:
+As dependências foram atualizadas para **Ruby 3.3** e **Rails 8.1**, eliminando vulnerabilidades conhecidas do stack anterior (Ruby 2.6 / Rails 5.2).
 
-* Ruby version
+## Versões
 
-* System dependencies
+| Componente | Versão |
+|------------|--------|
+| Ruby       | 3.3.11 |
+| Rails      | 8.1.x  |
+| Banco      | SQLite3 |
 
-* Configuration
+## Requisitos
 
-* Database creation
+- Ruby 3.3+
+- Bundler
+- SQLite3
 
-* Database initialization
+## Setup
 
-* How to run the test suite
+```bash
+bundle install
+bin/rails db:prepare
+```
 
-* Services (job queues, cache servers, search engines, etc.)
+No Windows, se os scripts em `bin/` não forem executáveis diretamente:
 
-* Deployment instructions
+```bash
+bundle exec rails db:prepare
+```
 
-* ...
+## Como rodar
+
+```bash
+bin/rails server
+```
+
+Abra [http://localhost:3000](http://localhost:3000) (raiz redireciona para `/cars`) ou acesse `/cars` diretamente.
+
+## Testes
+
+```bash
+bin/rails test
+bin/rails test:system
+```
+
+Os system tests usam Chrome em modo headless via Selenium.
+
+## Segurança das dependências
+
+Para verificar se há vulnerabilidades conhecidas nas gems:
+
+```bash
+bundle exec bundle-audit check --update
+```
+
+O resultado esperado é `No vulnerabilities found`.
